@@ -1,5 +1,25 @@
 # Revolut X API Service
 
+## ⚡ Quick Start (Interactive)
+
+We provide an interactive setup script to help you configure your environment and deploy quickly.
+
+```bash
+# Run the setup assistant
+python3 setup.py
+```
+
+## 🔄 Quick Deploy (Code Changes)
+
+When you make changes to the code and want to redeploy immediately:
+
+```bash
+# Builds image, imports to k3s, and restarts pods
+./buildAndDeploy.sh
+```
+
+---
+
 A robust, Dockerized Python API service built with [FastAPI](https://fastapi.tiangolo.com/) to interact with the Revolut X crypto exchange platform. This service handles authentication, market data retrieval, order management, and balance checking.
 
 ## 🚀 Features

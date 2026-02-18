@@ -21,3 +21,5 @@ htmlcov/
 .ruff_cache/
 *.log
 .DS_Store
+k8s/secret.yaml
+
