@@ -1,0 +1,17 @@
+.git
+.gitignore
+__pycache__
+*.py[cod]
+.venv
+venv
+.env
+*.pem
+.pytest_cache
+.coverage
+htmlcov
+.mypy_cache
+.ruff_cache
+k8s/
+tests/
+*.md
+docker-compose.yaml

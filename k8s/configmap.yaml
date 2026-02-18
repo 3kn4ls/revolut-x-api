@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: revolut-x-config
+  namespace: revolut-x
+data:
+  REVOLUT_X_BASE_URL: "https://app.revolut.com"
+  REVOLUT_X_PRIVATE_KEY_PATH: "/secrets/private.pem"
+  LOG_LEVEL: "INFO"

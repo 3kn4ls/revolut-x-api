@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: revolut-x-api
+  namespace: revolut-x
+  labels:
+    app: revolut-x-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: revolut-x-api
+  template:
+    metadata:
+      labels:
+        app: revolut-x-api
+    spec:
+      containers:
+        - name: api
+          image: revolut-x-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: revolut-x-config
+          env:
+            - name: REVOLUT_X_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: revolut-x-secrets
+                  key: REVOLUT_X_API_KEY
+          volumeMounts:
+            - name: private-key
+              mountPath: /secrets
+              readOnly: true
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: private-key
+          secret:
+            secretName: revolut-x-secrets
+            items:
+              - key: private.pem
+                path: private.pem
